@@ -56,7 +56,7 @@ Usage: raatk eval
 
 example：
 ``` bash
-$ raatk eval -input test -k 1 2 -cv -1 -hpo 1
+$ raatk eval 
 ```
 ### <a name="sc-plot">plot</a>
 visualization of evaluation reports
