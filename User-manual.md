@@ -5,13 +5,13 @@
 ## Installation
 ------------
 ```
-$ pip install raatk
+$ pip install git+https://github.com/huang-sh/raatk.git@master -U
 ```
 
 or
 
 ``` 
-$ pip install git+https://github.com/huang-sh/raatk.git@master -U
+$ pip install raatk
 ```
 
 ------------
