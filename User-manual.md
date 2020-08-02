@@ -178,6 +178,13 @@ $raatk plot k3-eval.json -o k3p
 output:
 <img src="https://github.com/huang-sh/raatk/blob/master/img/plot.png" alt="plot" style="zoom:75%;" />
 
+- acc_heatmap.png: it is a heatmap made by using all the ACC values obtained by evaluating the reduced amino acid alphabet. The abscissa is the type id of different reduced alphabets, indicating different amino acid reduction method; the ordinate is the size of the reduced amino acid alphabet cluster, which is reduced from the natural 20 types of amino acids to a smaller number of classes
+- acc_heatmap.csv: it is csv format version of acc_heatmap.png
+- f8_acc_heatmap: Similar to acc_heatmap.png, but filter types that are less than 8 sizes
+- acc_comparsion: On the left of the figure, it is the bar chart of ACC evaluation with different Cluster sizes within the same type; On the right of the figure, it is a bar chart for evaluating ACC with different types and the same size (f8_acc_heatmap data is used)
+- acc_density: use ACC value of f8_acc_heatmap to fit and plot a univariate gaussian kernel density estimate
+- acc_size_density: use data of f8_acc_heatmap to fit and plot a bivariate gaussian kernel density estimate.
+
 ### <a name="sc-roc">roc</a>
 trained classifier model ROC evaluation or classifier algorithm ROC evaluation by cross validation
 
