@@ -18,7 +18,7 @@ $ pip install git+https://github.com/huang-sh/raatk.git@master -U
 Function
 ------------
 
-- [view reduced amio acid alphabet](#sc-view)
+- [view reduced amino acid alphabet](#sc-view)
 - [reduce amino acid sequence](#sc-reduce)
 - [extract sequence feature](#sc-extract)
 - [evaluation](#sc-eval) 
@@ -35,6 +35,13 @@ Command
 ------------
 
 ### <a name="sc-view">view</a>
+**view** is used to view build-in reduced amino acid alphabets. And for online browsing, please visit http://bioinfor.imu.edu.cn/raacbook/public/
+
+Arguments：
+- -t: reduced amino acid alphabets id
+- -s: reduced amino acid cluster size
+- --visual: for visualization
+
 ``` bash
 $raatk view -t 9 -s 2 4 6 10 12 14 16 --visual
 ```
@@ -52,21 +59,46 @@ type9  16 IMV-L-F-W-Y-G-P-C-A-S-T-N-H-QRK-E-D     BLOSUM50 matrix
 
 ### <a name="sc-reduce">reduce</a>
 
-reduce sequence according to built-in reduction alphabets. And the output is stored in directories.
+reduce sequence according to built-in or user-defined reduction alphabets.
 
+Arguments：
+- file: positional argument, the input amino acid fasta file
+- -t: reduced amino acid alphabets id
+- -s: reduced amino acid cluster size
+- -c: user-defined reduced cluster
+- -naa: if set, the output will include original sequence 
+- -o: output path
+
+If you use built-in reduction alphabets, you should set -t and -s. And the output is stored in directories.
 ``` bash
 $raatk reduce positive.txt negative.txt -t 1-8 -s 2-19 -o pos neg
 ```
-reduce sequence according to specific amino acid cluster. The output result is in a single file.
+If you use customized  reduction alphabet, you should set -c argument. And the output result is in file.
 ``` bash
 $raatk reduce positive.txt -c IMV-L-FWY-G-P-C-A-STNH-QERK-D -o reduce_positive.txt
 ```
 ### <a name="sc-extract">extract</a>
-extract sequence features of directories, and the output is also stored in directories.
+extract the features of amino acid sequences according to relevant parameters. 
+
+Arguments：
+- file: positional argument, input fasta sequence file or directory
+- -d: when file argument input is directory, you should set this
+- -k: k-mer 或者k-tuple
+- -g: gap value
+- -l: lambda-correlation value
+- -raa: when file argument input is reduced sequence file, you should set -raa with representative amino acid. For example, if the input file is reduce by 'IMV-L-FWY-G-P-C-A-STNH-QERK-D', you should set -raa 'ILFGPCASQD'
+- -idx: feature indexes, used to extract features with specific indexes 
+- -m: when multiple files are extracted, this can merge them into one 
+- -o: output path
+- -p: Number of processor
+- --label-f: output feature file without label
+- --count: feature count 
+
+extract sequence features of directories, and the output is also stored in directory.
 ``` bash
 $raatk extract pos neg -k 3 -d -o k3 -m
 ```
-extract sequence features of files, and the output is also stored in files.
+extract sequence features of files, and the output is also stored in file.
 ``` bash
 $raatk extract pos/type9/4-IGPN.txt neg/type9/4-IGPN.txt -k 1 -o t9s4-k1.csv -m -raa IGPN
 ```
@@ -84,7 +116,7 @@ label,I,G,P,N
 1.000000,0.387097,0.161290,0.322581,0.129032
 ```
 
-And a feature file without label and the feature use 
+feature file without label and count the features
 ``` bash
 $raatk extract pos/type9/4-IGPN.txt -k 1 -o t9s4-k1p.csv -raa IGPN --count --label-f
 ```
@@ -99,7 +131,20 @@ I,G,P,N
                   ......
 ```
 ### <a name="sc-eval">eval</a>
-evaluate the performance of different alphabet clusters based on machine learning. And the output is a json file.
+evaluate the performance of different alphabet clusters based on machine learning.
+
+Arguments：
+- file: positional argument, feature file or directory
+- -d: if set, the file argument value is directory path
+- -clf: classifier model. svm, rf or knn can be set and default is svm
+- -cv: stratified K-Folds cross-validation. when -1 is set, this is leave-one-out cross-validation
+- -o: output path
+- -p: number of processor
+classifier model parameters could be viewed by:
+``` bash
+$raatk eval -h
+```
+evaluate the different reduced feature files in directory. And the output is a json file.
 ``` bash
 $raatk eval k3 -d -o k3-eval -clf svm -c 2 -g 0.5 -p 3
 ```
@@ -121,7 +166,12 @@ mcc                                            0.68
 -------------------------------------------------------
 ```
 ### <a name="sc-plot">plot</a>
-result of json visualization
+json file visualization
+
+Arguments：
+- file: json file path
+- -fmt: output image format, options are: pdf,png,eps,ps,raw,rgba,svg
+- -o: output directory
 ``` bash
 $raatk plot k3-eval.json -o k3p
 ```
@@ -129,7 +179,16 @@ output:
 <img src="https://github.com/huang-sh/raatk/blob/master/img/plot.png" alt="plot" style="zoom:75%;" />
 
 ### <a name="sc-roc">roc</a>
-ROC evaluation
+trained classifier model ROC evaluation or classifier algorithm ROC evaluation by cross validation
+
+Arguments：
+- file: feature file for ROC evaluation
+- m: trained model
+- -clf: classifier model. svm, rf or knn can be set
+- -cv: stratified K-Folds cross-validation. when -1 is set, this is leave-one-out cross-validation
+- -fmt: output image format, options are: {eps,pdf,png,ps,raw,rgba,svg,txt}. when txt is set, a csv output is generated and user can use it for new plot.
+- -o: output
+
 ``` bash
 $raatk roc k3/type2/10-ARNCQHIFPW.csv -clf svm -cv 5 -c 2 -g 0.5 -o roc
 ```
@@ -137,7 +196,15 @@ output:
 <img src="https://github.com/huang-sh/raatk/blob/master/img/roc.png" alt="roc" style="zoom:75%;" />
 
 ### <a name="sc-ifs">ifs</a>
-incremental feature selection 
+Incremental feature selection. Use ANOVA to compute f-score for each feature, then rank features according to their f-score from large to small. First, compute Acc with first S features, then compute first 2S features and until all feature is computed(S >= 1) The features corresponding to the highest ACC are the optimal features.
+
+Arguments：
+- file: feature file for feature selection
+- -s：step, the incremental features number 
+- -clf: classifier model. svm, rf or knn can be set
+- -cv: stratified K-Folds cross-validation. when -1 is set, this is leave-one-out cross-validation
+- -o: output
+- -p: number of processor
 ``` bash
 $raatk ifs k3/type2/10-ARNCQHIFPW.csv -s 2 -clf svm -cv 5 -c 2 -g 0.5 -o ifs
 ```
@@ -145,23 +212,42 @@ output:
 <img src="https://github.com/huang-sh/raatk/blob/master/img/ifs.png" alt="roc" style="zoom:75%;" />
 
 ### <a name="sc-train">train</a>
+train a classifier model
 
-train a classifier for prediction
+Arguments：
+- file: feature file
+- -clf: classifier model. svm, rf or knn can be set
+- -o: output
+
 ``` bash
 $raatk train ifs_best.csv -clf svm -c 2 -g 0.5 -o svm.model -prob
 ```
 ### <a name="sc-predict">predict</a>
 predict new data using trained model. The new data must be feature file without label and feature extract parameter must be same as training feature.
+
+Arguments：
+- file: feature file 
+- -m: trained model
+- -o: output
 ``` bash
 $raatk predict new_data.csv -m svm.model -o 'test-result.csv'
 ```
 ### <a name="sc-split">split</a>
 split feature data  into train and test subsets
+
+Arguments：
+- file: feature file 
+- -ts: test set size,float,0<ts<1
+- -o: output
 ``` bash
 $raatk split ifs_best.csv -ts 0.3 -o test_split.csv
 ```
 ### <a name="sc-transfer">transfer</a>
 transfer csv to arff for Weka.
+
+Arguments：
+- file: feature file 
+- -fmt: transfer format, support arff
 ``` bash
 $raatk transfer ifs_best.csv -fmt arff
 ```
