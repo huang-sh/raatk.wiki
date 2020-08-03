@@ -21,6 +21,7 @@ Function
 - [view reduced amino acid alphabet](#sc-view)
 - [reduce amino acid sequence](#sc-reduce)
 - [extract sequence feature](#sc-extract)
+- [hpyper-parameter optimization](#sc-hpo)
 - [evaluation](#sc-eval) 
 - [result visualization](#sc-plot) 
 - [ROC evaluation](#sc-roc)
@@ -129,6 +130,21 @@ I,G,P,N
 7.000000,4.000000,10.000000,3.000000
 10.000000,3.000000,15.000000,8.000000
                   ......
+```
+### <a name="sc-hpo">hpo</a>
+hpo is a command for hpyper-parameter optimization using grid search method.
+
+Arguments：
+- file: positional argument, feature file for hpyper-parameter optimization
+- -clf: classifier, default is svm
+- -jobs: number of parallel jobs to run, default=1
+- -c: regularization parameter for SVM, format: [start stop [number]]. For example: -c -2 2 5, and it will be transform to 2^-2,2^-1,2^0,2^1,2^2
+- -g: gamma,kernel coefficient for SVM, format: [start stop [number]]. For example: -c -2 2 5, and it will be transform to 2^-2,2^-1,2^0,2^1,2^2
+- -k: SVM kernel, options: {rbf,linear}
+
+```
+$raatk hpo k3/type2/10-ARNCQHIFPW.csv -c -5 5 11 -g -5 3 9 -jobs 3 -k rbf linear
+C: 2.0, gamma: 1.0, kernel: rbf
 ```
 ### <a name="sc-eval">eval</a>
 evaluate the performance of different alphabet clusters based on machine learning.
