@@ -234,6 +234,11 @@ $raatk ifs k3/type2/10-ARNCQHIFPW.csv -s 2 -clf svm -cv 5 -c 2 -g 0.5 -o ifs
 output:
 <img src="https://github.com/huang-sh/raatk/blob/master/img/ifs.png" alt="roc" style="zoom:75%;" />
 
+- ifs.png: feature selection figure
+- ifs.csv: csv format file of ifs.png. it can be used to draw new figure
+- ifs_best.csv: the features corresponding to the highest ACC value, it can be used to train the model
+- ifs_56-idx.csv: the feature indexes corresponding to the highest ACC value。 It can used to  extract to specific feature with help of extract -idx parameter
+
 ### <a name="sc-train">train</a>
 train a classifier model
 
