@@ -84,7 +84,7 @@ extract the features of amino acid sequences according to relevant parameters.
 Arguments：
 - file: positional argument, input fasta sequence file or directory
 - -d: when file argument input is directory, you should set this
-- -k: k-mer 或者k-tuple
+- -k: k-mer or k-tuple
 - -g: gap value
 - -l: lambda-correlation value
 - -raa: when file argument input is reduced sequence file, you should set -raa with representative amino acid. For example, if the input file is reduce by 'IMV-L-FWY-G-P-C-A-STNH-QERK-D', you should set -raa 'ILFGPCASQD'
