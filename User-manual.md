@@ -18,18 +18,18 @@ $ pip install raatk
 Function
 ------------
 
-- [view reduced amino acid alphabet](#sc-view)
-- [reduce amino acid sequence](#sc-reduce)
-- [extract sequence feature](#sc-extract)
-- [hpyper-parameter optimization](#sc-hpo)
-- [evaluation](#sc-eval) 
-- [result visualization](#sc-plot) 
-- [ROC evaluation](#sc-roc)
-- [feature selection](#sc-ifs) 
-- [train model](#sc-train) 
-- [prediction](#sc-predict) 
-- [split data](#sc-split)
-- [transfer format](#sc-transfer)
+- **[view](#sc-view)** view reduced amino acid alphabet
+- **[reduce](#sc-reduce)** reduce amino acid sequence
+- **[extract](#sc-extract)** extract sequence feature
+- **[hpo](#sc-hpo)** hpyper-parameter optimization
+- **[eval](#sc-eval)** evaluation
+- **[plot](#sc-plot)** result visualization 
+- **[roc](#sc-roc)** ROC evaluation
+- **[ifs](#sc-ifs)** feature selection
+- **[train](#sc-train)** train model 
+- **[predict](#sc-predict)** prediction
+- **[split](#sc-split)** split data
+- **[transfer](#sc-transfer)** transfer format
 
 ------------
 Command
