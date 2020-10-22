@@ -56,7 +56,7 @@ type9  12 IMV-L-FWY-G-P-C-A-ST-N-HQRK-E-D         BLOSUM50 matrix
 type9  14 IMV-L-F-WY-G-P-C-A-S-T-N-HQRK-E-D       BLOSUM50 matrix
 type9  16 IMV-L-F-W-Y-G-P-C-A-S-T-N-H-QRK-E-D     BLOSUM50 matrix
 ```
-<img src="https://github.com/huang-sh/raatk/blob/master/img/view.png" alt="view" style="zoom:75%;" />
+<img src="https://raw.githubusercontent.com/huang-sh/raatk/master/img/view.png" alt="view" style="zoom:75%;" />
 
 ### <a name="sc-reduce">reduce</a>
 
@@ -192,7 +192,7 @@ Arguments：
 $raatk plot k3-eval.json -o k3p
 ```
 output:
-<img src="https://github.com/huang-sh/raatk/blob/master/img/plot.png" alt="plot" style="zoom:75%;" />
+<img src="https://raw.githubusercontent.com/huang-sh/raatk/master/img/plot.png" alt="plot" style="zoom:75%;" />
 
 - acc_heatmap.png: it is a heatmap made by using all the ACC values obtained by evaluating the reduced amino acid alphabet. The abscissa is the type id of different reduced alphabets, indicating different amino acid reduction method; the ordinate is the size of the reduced amino acid alphabet cluster, which is reduced from the natural 20 types of amino acids to a smaller number of classes
 - acc_heatmap.csv: it is csv format version of acc_heatmap.png
@@ -216,7 +216,7 @@ Arguments：
 $raatk roc k3/type2/10-ARNCQHIFPW.csv -clf svm -cv 5 -c 2 -g 0.5 -o roc
 ```
 output:
-<img src="https://github.com/huang-sh/raatk/blob/master/img/roc.png" alt="roc" style="zoom:75%;" />
+<img src="https://raw.githubusercontent.com/huang-sh/raatk/master/img/roc.png" alt="roc" style="zoom:75%;" />
 
 ### <a name="sc-ifs">ifs</a>
 Incremental feature selection. Use ANOVA to compute f-score for each feature, then rank features according to their f-score from large to small. First, compute Acc with first S features, then compute first 2S features and until all feature is computed(S >= 1) The features corresponding to the highest ACC are the optimal features.
@@ -232,7 +232,7 @@ Arguments：
 $raatk ifs k3/type2/10-ARNCQHIFPW.csv -s 2 -clf svm -cv 5 -c 2 -g 0.5 -o ifs
 ```
 output:
-<img src="https://github.com/huang-sh/raatk/blob/master/img/ifs.png" alt="roc" style="zoom:75%;" />
+<img src="https://raw.githubusercontent.com/huang-sh/raatk/master/img/ifs.png" alt="roc" style="zoom:75%;" />
 
 - ifs.png: feature selection figure
 - ifs.csv: csv format file of ifs.png. it can be used to draw new figure
